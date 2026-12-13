@@ -4,8 +4,6 @@ English | [日本語](README.ja.md)
 
 A browser viewer that renders the sky above a sea of clouds with Three.js and WebGL 2.
 
-Built with GPT-6.3 (xhigh).
-
 [![Screenshot of Volumetric Cloud](preview.png)](https://shuya-tamaru.github.io/volmetric_cloud/)
 
 **[Open the live demo](https://shuya-tamaru.github.io/volmetric_cloud/)**
