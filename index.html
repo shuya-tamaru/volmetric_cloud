@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#25558b">
+  <meta name="description" content="Three.jsで描く立体的な雲。雲の形、光や風を自由に調整して空を眺められます。">
+  <link rel="icon" href="./assets/cloud.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>Volumetric Cloud — Cloud Simulator</title>
+</head>
+<body>
+  <canvas id="sky" tabindex="0" aria-label="空のプレビュー。ドラッグで視点を回転、スクロールでズーム、ダブルクリックで視点を戻します。"></canvas>
+  <div id="loading" role="status"><img src="./assets/cloud.svg" alt="" width="46" />空を描画しています</div>
+  <div id="hud">
+    <header>
+      <div class="brand">
+        <img src="./assets/cloud.svg" width="40" alt="" /><strong>Volumetric Cloud</strong>
+        <span>Cloud Simulator</span>
+      </div>
+      <div class="tools">
+        <button type="button" class="circle glass compact" id="open" data-icon="sliders" aria-label="パラメータを開く" aria-expanded="false" aria-controls="settings"></button>
+        <button type="button" class="circle glass" id="save" data-icon="camera" aria-label="画像を保存" data-tip="PNG 画像を保存"></button>
+        <button type="button" class="circle glass" id="full" data-icon="expand" aria-label="全画面表示" data-tip="全画面表示"></button>
+        <button type="button" class="circle glass" id="hide" data-icon="eyeOff" aria-label="操作パネルを隠す" data-tip="操作パネルを隠す  (H)"></button>
+      </div>
+    </header>
+    <aside class="glass" id="settings" aria-label="パラメータ">
+      <div class="panel-title">
+        <h1><i data-icon="sliders"></i>パラメータ</h1>
+        <button type="button" id="reset" data-icon="reset" aria-label="プリセットの初期値に戻す" data-tip="初期値に戻す"></button>
+        <button type="button" id="close" data-icon="close" aria-label="パラメータを閉じる" class="compact"></button>
+      </div>
+      <div id="tabs" role="tablist" aria-label="調整項目">
+        <button type="button" role="tab" id="cloud" aria-selected="true"><i data-icon="cloud"></i>雲</button>
+        <button type="button" role="tab" id="light" aria-selected="false"><i data-icon="sun"></i>光</button>
+        <button type="button" role="tab" id="wind" aria-selected="false"><i data-icon="wind"></i>風</button>
+      </div>
+      <div class="controls" id="controls" role="tabpanel" aria-labelledby="cloud"></div>
+      <div class="quality">
+        <label for="quality"><i data-icon="quality"></i>描画品質</label>
+        <div class="select">
+          <select id="quality" aria-label="描画品質">
+            <option value="low">軽量</option>
+            <option value="normal">標準</option>
+            <option value="high" selected>高画質</option>
+            <option value="ultra">最高画質</option>
+          </select>
+          <i data-icon="chevron"></i>
+        </div>
+      </div>
+    </aside>
+    <section id="scenes" aria-label="プリセット">
+      <h2><i data-icon="layers"></i>プリセット</h2>
+      <div id="presets"></div>
+    </section>
+    <div id="transport">
+      <button type="button" class="circle glass" id="home" data-icon="center" aria-label="視点を戻す" data-tip="視点を戻す  (R)"></button>
+      <div class="player glass">
+        <button type="button" id="play" data-icon="pause" aria-label="一時停止" data-tip="一時停止  (Space)"></button>
+        <div class="select">
+          <select aria-label="再生速度" id="rate">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="2">2.0×</option>
+            <option value="5">5.0×</option>
+            <option value="10">10×</option>
+          </select>
+          <i data-icon="chevron"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="circle glass" id="show" data-icon="eye" aria-label="操作パネルを表示" data-tip="操作パネルを表示  (H)" hidden></button>
+  <div id="message" class="glass" role="status" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
