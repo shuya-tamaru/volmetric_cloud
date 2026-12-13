@@ -1,64 +1,58 @@
 # Volumetric Cloud — Cloud Simulator
 
-Three.js と WebGL 2 で雲海の上の空を描くブラウザ用ビューアです。
+English | [日本語](README.ja.md)
 
-デモ: https://shuya-tamaru.github.io/volmetric_cloud/
+A browser viewer that renders the sky above a sea of clouds with Three.js and WebGL 2.
 
-## 開き方
+[![Screenshot of Volumetric Cloud](preview.png)](https://shuya-tamaru.github.io/volmetric_cloud/)
 
-WebGL 2 とハードウェアアクセラレーションが必要です。動作が重い場合は、描画品質を「標準」または「軽量」に下げてください。
+**[Open the live demo](https://shuya-tamaru.github.io/volmetric_cloud/)**
 
-開発時は Node.js 22.19 で以下を実行して、ターミナルに表示された URL を開きます。
+## Running
+
+WebGL 2 and hardware acceleration are required. If it runs slowly, lower the render quality (描画品質) to Standard (標準) or Light (軽量).
+
+For development, run the following with Node.js 22.19 and open the URL shown in the terminal.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## 操作
+## Controls
 
-| 操作 | 効果 |
+The interface is in Japanese; the labels are given in parentheses.
+
+| Input | Action |
 | --- | --- |
-| 空をドラッグ、または空を選択して矢印キー | 見る方向を変更 |
-| ホイール、ピンチ | ズーム |
-| Shift + ホイール | 視点の高度を変更 |
-| ダブルクリック、R、照準ボタン | 現在のプリセットの視点に戻す |
-| スペースキー、再生ボタン | 再生と一時停止。一時停止中は細部を再描画 |
-| H、目のボタン | 操作画面の表示と非表示 |
-| パネル右上のリセット | 雲、光、風、視点を選択中のプリセットの初期状態に戻す |
-| カメラボタン | 操作画面を含めずに空を PNG 保存。長辺 1920〜2560 px で 32 フレームを合成 |
+| Drag the sky, or focus the sky and use the arrow keys | Look around |
+| Wheel, pinch | Zoom |
+| Shift + wheel | Change camera altitude |
+| Double-click, R, target button | Return to the current preset's viewpoint |
+| Space, play button | Play / pause. While paused, detail keeps refining |
+| H, eye button | Show / hide the interface |
+| Reset at the top right of the panel | Restore clouds, light, wind and view to the selected preset |
+| Camera button | Save the sky as a PNG without the interface. 1920–2560 px on the long side, 32 frames accumulated |
 
-積雲、雲海、夕焼け、曇天、月夜を切り替えられます。「雲」で形と密度、「光」で太陽や月の位置と大気のかすみ、「風」で雲の流れを調整します。風向は雲の進む方向で、0° が北、90° が東です。設定はプリセットの切り替えや再読み込みでリセットされます。
+Presets: Cumulus (積雲), Sea of clouds (雲海), Sunset (夕焼け), Overcast (曇天) and Moonlit night (月夜). The Clouds tab (雲) adjusts shape and density, Light (光) the sun or moon position and atmospheric haze, and Wind (風) how the clouds drift. Wind direction is where the clouds move to: 0° is north, 90° is east. Settings reset when you switch presets or reload.
 
-## 描画の仕組み
+## How it renders
 
-- `src/clouds.glsl` で視線に沿って雲の密度を積分します。積雲の大きな膨らみに、タイル化した Perlin ノイズと Worley ノイズを異なる縮尺で組み合わせています。
-- 光源方向にも密度を調べ、透過光や雲自身の影を描きます。多重散乱や大気の色はリアルタイム向けの近似です。風による移動と形の変化はノイズを使った表現で、気象予測用の流体計算は行いません。
-- `src/renderer.js` で風の移動量と奥行きに合わせて前フレームを重ね、粒状感を抑えます。操作中と再生中は内部解像度を調整して負荷を抑えています。
-- `src/presets.js` でプリセットと初期視点を設定します。WebP はサムネイル用です。空の描画には保存した写真や動画を使用していません。
+- `src/clouds.glsl` integrates cloud density along each view ray. Large cumulus shapes are combined with tiled Perlin and Worley noise at different scales.
+- Density is also sampled toward the light source to draw transmitted light and self-shadowing. Multiple scattering and sky colour are real-time approximations. Wind motion and shape changes are noise-based; there is no weather-grade fluid simulation.
+- `src/renderer.js` blends previous frames, reprojected by wind motion and depth, to reduce grain. Internal resolution is lowered while interacting or playing to keep the frame rate up.
+- `src/presets.js` defines the presets and their initial viewpoints. The WebP files are thumbnails only; the sky is not drawn from photos or video.
 
-## ビルドと検証
+## Build and test
 
-| コマンド | 出力 |
+| Command | Output |
 | --- | --- |
-| `npm run build` | 静的ホスティング用の `dist/`。フォルダの内容をまとめて配信 |
-| `npm run preview` | ビルド結果をローカルで表示 |
-| `npm run noise` | 固定シードから立体テクスチャ `assets/volume.bin` を再生成 |
-| `npm run thumbnails` | 各プリセットを Chromium で描画してサムネイルを更新 |
-| `npm test` | ビルドし、操作、PNG 出力、スマホ幅、画面タイトルを Chromium で検証 |
+| `npm run build` | `dist/` for static hosting. Serve the whole folder |
+| `npm run preview` | Serve the build locally |
+| `npm run noise` | Regenerate the 3D texture `assets/volume.bin` from a fixed seed |
+| `npm run thumbnails` | Render each preset in Chromium and update the thumbnails |
+| `npm test` | Build, then check controls, PNG export, mobile width and page title in Chromium |
 
-テストとサムネイル生成には Playwright の Chromium を使用します。未導入の環境では `npx playwright install chromium` で用意できます。
+Tests and thumbnails use Playwright's Chromium. If it is not installed, run `npx playwright install chromium`.
 
-## X 投稿用の動画
-
-`npm run film` で、昼から夕焼け、月夜、夜明けを経て昼に戻る12秒の動画を作成します。Playwright の Chromium、WebGL 2、FFmpeg と ffprobe を使用します。生成済みのファイルは `renders/` にあります。
-
-| ファイル | 内容 |
-| --- | --- |
-| `volumetric-cloud-x.mp4` | 光源の高さに連動する英語のスライダーを重ねたデモ |
-| `volumetric-cloud-clean.mp4` | 操作表示のない空の映像 |
-| `volumetric-cloud-master.mkv` | 編集・保管用の空の映像。FFV1 と非圧縮ステレオ音声で保存 |
-
-映像は 1080 × 1350 px、30 fps です。アプリと同じ Three.js の描画処理で、フレームごとに固定時刻で10回描画した結果を合成しています。太陽と月の軌道や雲の動きはループ用に演出しています。画面に重ねるスライダーは動画用に簡略化し、実際の描画に使った角度を表示します。音楽と風の音は `scripts/score.mjs` で合成します。
-
-途中でレンダリングを止めた場合、描画設定に変更がなければ `node scripts/film.mjs --resume` で未生成分の PNG を描画できます。`node scripts/verify-film.mjs` はファイルの仕様、ループのつながり、原版全フレームの RGB 値が描画時の PNG と一致するかを確認します。
+Pushing to `main` builds the site with GitHub Actions and publishes it to GitHub Pages.
