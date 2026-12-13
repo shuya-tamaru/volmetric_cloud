@@ -4,6 +4,8 @@
 
 Three.js と WebGL 2 で雲海の上の空を描くブラウザ用ビューアです。
 
+GPT-6.3（xhigh）で制作しました。
+
 [![Volumetric Cloud のスクリーンショット](preview.png)](https://shuya-tamaru.github.io/volmetric_cloud/)
 
 **[デモを開く](https://shuya-tamaru.github.io/volmetric_cloud/)**
