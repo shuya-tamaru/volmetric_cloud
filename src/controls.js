@@ -167,6 +167,22 @@ export function bindPanel(state, actions) {
     document.body.classList.toggle('opened', open)
     $('open').setAttribute('aria-expanded', open)
   }
+  // While a slider or the compass is held, fade the rest of the panel (on small screens, via CSS) so the sky stays visible.
+  const settings = $('settings')
+  settings.addEventListener('pointerdown', (e) => {
+    const held = e.target.closest('input[type=range], .compass')
+    if (!held) return
+    held.closest('.control, .compass').classList.add('peek')
+    if (held.matches('.compass')) $('direction').closest('.control').classList.add('peek')
+    settings.classList.add('peeking')
+  })
+  const endPeek = () => {
+    if (!settings.classList.contains('peeking')) return
+    settings.classList.remove('peeking')
+    settings.querySelectorAll('.peek').forEach((el) => el.classList.remove('peek'))
+  }
+  for (const type of ['pointerup', 'touchend', 'touchcancel', 'blur']) window.addEventListener(type, endPeek)
+  settings.addEventListener('change', endPeek)
   $('open').onclick = () => showPanel(true)
   $('close').onclick = () => showPanel(false)
   $('sky').addEventListener('pointerdown', () => showPanel(false))

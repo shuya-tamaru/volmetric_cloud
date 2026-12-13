@@ -567,8 +567,51 @@ h2 {
     transform: none;
     border-radius: 18px;
     padding: 16px 18px;
-    background: linear-gradient(145deg, rgb(19 38 63 / 0.88), rgb(19 32 54 / 0.8));
+    /* A flat colour instead of a gradient so it can fade while peeking. */
+    background: rgb(19 35 59 / 0.84);
     z-index: 2;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      -webkit-backdrop-filter 0.2s,
+      backdrop-filter 0.2s;
+  }
+  /* Peek: while a slider or the compass is held, show only that control over the sky. */
+  #settings > *,
+  #controls > * {
+    transition: opacity 0.2s;
+  }
+  #settings.peeking {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(0) saturate(100%);
+    backdrop-filter: blur(0) saturate(100%);
+  }
+  #settings.peeking > :not(#controls),
+  #settings.peeking #controls > :not(.peek) {
+    opacity: 0;
+  }
+  .peek {
+    isolation: isolate;
+  }
+  .peek::before {
+    content: '';
+    position: absolute;
+    inset: -8px -12px;
+    z-index: -1;
+    border-radius: 14px;
+    background: rgb(14 27 47 / 0.66);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .compass.peek {
+    position: relative;
+  }
+  .compass.peek::before {
+    inset: 0;
+    border-radius: 50%;
   }
   #reset {
     margin-right: 4px;
